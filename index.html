@@ -351,6 +351,7 @@ $("importFile").onchange=async e=>{
  }catch(err){alert("Invalid backup file.");}
  e.target.value="";
 };
+  
 
 $("clearBtn").onclick=()=>{
  if(confirm("Permanently delete all transactions and budget? Export a backup first if needed.")) {
@@ -360,7 +361,12 @@ $("clearBtn").onclick=()=>{
  }
 };
 
-render();
+render():
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+  }
 </script>
 </body>
 </html>
