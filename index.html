@@ -1,658 +1,305 @@
 # my-finance-manager
 
+  
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>My Finance Manager</title>
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
 <style>
-:root{
---bg:#0b1220;--panel:#142033;--card:#1d2b40;
---text:#f5f7fb;--muted:#a6b3c5;
---green:#35d39a;--red:#ff7185;--blue:#70a9ff;
---border:#304158;
-}
+:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b2940;--text:#f4f7fb;--muted:#9aabc0;--green:#35d39a;--red:#ff7185;--blue:#70a9ff;--line:#293950}
 *{box-sizing:border-box}
-body{
-margin:0;padding:18px;background:var(--bg);
-color:var(--text);font-family:Arial,sans-serif;
-}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:23px;margin:5px 0}
-h2{font-size:17px;margin:0 0 14px}
-p{color:var(--muted);font-size:13px;line-height:1.5}
-.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:18px;padding:16px;margin:14px 0;
-}
-.balance{
-background:linear-gradient(135deg,#174254,#174235);
-border:0;padding:23px;
-}
-.balance small{color:#c9e5dd}
-.amount{font-size:34px;font-weight:bold;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);padding:14px;border-radius:14px}
-.stat strong{display:block;font-size:19px;margin-top:9px;overflow-wrap:anywhere}
-.muted{color:var(--muted)}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.blue{color:var(--blue)}
-input,select,textarea{
-width:100%;padding:13px;margin:6px 0;
-border:1px solid var(--border);border-radius:11px;
-background:var(--card);color:var(--text);font-size:15px;
-}
-input::placeholder,textarea::placeholder{color:#9baabd}
-input:focus,select:focus,textarea:focus{
-outline:2px solid var(--blue);outline-offset:1px;
-}
-button{
-width:100%;padding:14px;margin:6px 0;
-border:0;border-radius:11px;background:var(--green);
-color:#071b16;font-size:15px;font-weight:bold;
-cursor:pointer;
-}
-button.secondary{
-background:var(--card);color:var(--text);
-border:1px solid var(--border);
-}
-button.danger{background:#642c3a;color:white}
-.row{display:flex;gap:8px}
-.row>*{flex:1;min-width:0}
-.bar{height:9px;background:var(--card);border-radius:9px;overflow:hidden}
-.fill{height:100%;background:var(--green);width:0%}
-.transaction{
-display:flex;justify-content:space-between;align-items:center;
-gap:8px;padding:12px 0;border-bottom:1px solid var(--border);
-}
-.transaction:last-child{border-bottom:0}
-.transaction strong{font-size:14px;overflow-wrap:anywhere}
-.transaction small{display:block;color:var(--muted);margin-top:5px}
-.delete{width:auto;padding:7px 10px;background:#642c3a;color:white;font-size:12px}
-.category-line{margin:12px 0}
-.category-line .row{justify-content:space-between}
-.notice{
-padding:12px;border-radius:10px;background:var(--card);
-margin:8px 0;font-size:13px;line-height:1.5;
-}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-.hidden{display:none}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(130deg,#172a43,#101827);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto;padding:0 14px}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+main{padding:18px 0 45px}
+h2{font-size:17px;margin:24px 0 12px}
+h3{font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;min-width:0}
+.metric small{color:var(--muted);font-size:12px}
+.metric strong{display:block;font-size:23px;margin-top:8px;overflow-wrap:anywhere}
+.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1828;color:var(--text);font:inherit;margin:6px 0 12px;min-width:0}
+label{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#082117;font-weight:750;font-size:13px;cursor:pointer;margin:3px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.danger{background:#512633;color:#ffdce2}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.tabs{display:flex;gap:6px;overflow:auto;padding:5px 0 12px}
+.tabs button{white-space:nowrap}
+.transaction{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.transaction:last-child{border:0}
+.transaction small{display:block;color:var(--muted);margin-top:4px}
+.amount{font-weight:800;white-space:nowrap}
+.barline{height:9px;background:#26364c;border-radius:20px;overflow:hidden;margin:7px 0 14px}
+.barline span{height:100%;display:block;background:var(--green);border-radius:20px}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.hidden{display:none!important}
+.goal{padding:12px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.metric strong{font-size:20px}}
 </style>
 </head>
 <body>
-
 <header>
- <div>
-  <h1>My Finance 💰</h1>
-  <p>Personal Money Manager</p>
+ <div class="wrap">
+  <div class="brand">◈ My Finance Manager</div>
+  <div class="sub">Your money. Your control. Your progress.</div>
  </div>
- <span>📊</span>
 </header>
 
-<section class="panel balance">
- <small>AVAILABLE BALANCE</small>
- <div class="amount" id="balance">₹0</div>
- <small id="monthLabel">Monthly overview</small>
-</section>
+<main class="wrap">
+ <div class="row" style="justify-content:space-between">
+  <div><span class="pill">PERSONAL FINANCE DASHBOARD</span></div>
+  <div id="today" class="sub"></div>
+ </div>
 
-<section class="grid">
- <div class="stat">
-  <span class="muted">Monthly Income</span>
-  <strong class="green" id="income">₹0</strong>
- </div>
- <div class="stat">
-  <span class="muted">Monthly Expenses</span>
-  <strong class="red" id="expense">₹0</strong>
- </div>
- <div class="stat">
-  <span class="muted">Monthly Savings</span>
-  <strong class="green" id="saving">₹0</strong>
- </div>
- <div class="stat">
-  <span class="muted">Over Budget</span>
-  <strong class="red" id="extra">₹0</strong>
- </div>
-</section>
+ <h2>Overview</h2>
+ <section class="grid">
+  <div class="card metric"><small>Available Balance</small><strong id="balance">₹0</strong></div>
+  <div class="card metric"><small>This Month Income</small><strong class="green" id="income">₹0</strong></div>
+  <div class="card metric"><small>This Month Expenses</small><strong class="red" id="expense">₹0</strong></div>
+  <div class="card metric"><small>This Month Savings</small><strong class="blue" id="savings">₹0</strong></div>
+ </section>
 
-<section class="panel">
- <h2>➕ Add Transaction</h2>
- <form id="entryForm">
-  <label>Transaction type</label>
-  <select id="type">
-   <option value="expense">Expense</option>
-   <option value="income">Income</option>
+ <section class="card">
+  <h3>Monthly Budget</h3>
+  <label>Set your monthly expense budget (₹)</label>
+  <div class="row">
+   <input id="budgetInput" type="number" min="0" placeholder="Enter monthly budget">
+   <button id="saveBudget">Save Budget</button>
+  </div>
+  <div class="row"><small id="budgetText" class="sub">No budget set</small></div>
+  <div class="barline"><span id="budgetBar" style="width:0%"></span></div>
+ </section>
+
+ <h2>Add Transaction</h2>
+ <section class="card">
+  <form id="transactionForm">
+   <div class="two">
+    <div><label>Transaction type</label>
+     <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+    </div>
+    <div><label>Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 250"></div>
+   </div>
+   <div class="two">
+    <div><label>Title</label><input id="title" maxlength="70" required placeholder="e.g. Food"></div>
+    <div><label>Category</label>
+     <select id="category">
+      <option>Food</option><option>Travel</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Health</option><option>Entertainment</option><option>Salary</option><option>Business</option><option>Other</option>
+     </select>
+    </div>
+   </div>
+   <div class="two">
+    <div><label>Date</label><input id="date" type="date" required></div>
+    <div><label>Planned amount (₹) — optional, for expenses</label><input id="planned" type="number" min="0" step="0.01" placeholder="Expected expense"></div>
+   </div>
+   <div class="two">
+    <div><label>Place (optional)</label><input id="place" maxlength="70" placeholder="Where?"></div>
+    <div><label>Notes (optional)</label><input id="notes" maxlength="150" placeholder="Additional details"></div>
+   </div>
+   <button type="submit" style="width:100%">＋ Save Transaction</button>
+  </form>
+ </section>
+
+ <h2>Reports & Analytics</h2>
+ <section class="card">
+  <label>Select report period</label>
+  <select id="period">
+   <option value="daily">Today</option>
+   <option value="weekly">Last 7 days</option>
+   <option value="monthly" selected>This month</option>
+   <option value="all">All time</option>
   </select>
+  <div class="grid">
+   <div class="metric"><small>Income</small><strong class="green" id="rIncome">₹0</strong></div>
+   <div class="metric"><small>Expenses</small><strong class="red" id="rExpense">₹0</strong></div>
+   <div class="metric"><small>Difference</small><strong id="rNet">₹0</strong></div>
+   <div class="metric"><small>Transactions</small><strong id="rCount">0</strong></div>
+  </div>
+  <h3 style="margin-top:18px">Expense by category</h3>
+  <div id="chart"><div class="empty">Add expenses to see your chart.</div></div>
+ </section>
 
-  <label>Amount in rupees</label>
-  <input id="amountInput" type="number" min="0.01"
-   step="0.01" placeholder="Enter amount" required>
+ <section class="card">
+  <h3>Planned vs Actual</h3>
+  <div id="plannedReport" class="empty">Add planned amounts to compare expenses.</div>
+ </section>
 
-  <label>Title / Description</label>
-  <input id="titleInput" maxlength="100"
-   placeholder="Example: Lunch, Salary, Bus fare" required>
+ <section class="card">
+  <h3>Smart Spending Insights</h3>
+  <div id="insights" class="empty">Your insights will appear here.</div>
+ </section>
 
-  <label>Category</label>
-  <select id="category">
-   <option>Food</option>
-   <option>Travel</option>
-   <option>Shopping</option>
-   <option>Education</option>
-   <option>Bills</option>
-   <option>Health</option>
-   <option>Entertainment</option>
-   <option>Salary</option>
-   <option>Other</option>
-  </select>
+ <h2>Savings Goals</h2>
+ <section class="card">
+  <form id="goalForm">
+   <label>Goal name</label><input id="goalName" maxlength="50" required placeholder="e.g. New laptop">
+   <div class="two">
+    <div><label>Target amount (₹)</label><input id="goalTarget" type="number" min="1" required placeholder="Target"></div>
+    <div><label>Already saved (₹)</label><input id="goalSaved" type="number" min="0" value="0" placeholder="0"></div>
+   </div>
+   <button type="submit">＋ Add Savings Goal</button>
+  </form>
+  <div id="goals"></div>
+ </section>
 
-  <label>Date</label>
-  <input id="dateInput" type="date" required>
+ <h2>Transaction History</h2>
+ <section class="card">
+  <div class="two">
+   <div><label>Filter</label><select id="filter"><option value="all">All</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+   <div><label>Search</label><input id="search" placeholder="Search title or category"></div>
+  </div>
+  <div id="transactions"></div>
+ </section>
 
-  <label>Place / Shop</label>
-  <input id="placeInput" maxlength="100"
-   placeholder="Optional">
-
-  <label>Notes</label>
-  <input id="noteInput" maxlength="250"
-   placeholder="Optional notes">
-
-  <button type="submit">Save Transaction</button>
- </form>
- <div id="message" class="notice hidden" role="status"></div>
-</section>
-
-<section class="panel">
- <h2>🎯 Monthly Budget</h2>
- <p>Decide how much you want to spend in one month.</p>
- <input id="budgetInput" type="number" min="0"
-  step="0.01" placeholder="Enter budget in ₹">
- <button id="saveBudget" type="button">Save Budget</button>
- <div id="budgetText" class="notice">No budget set.</div>
- <div class="bar"><div class="fill" id="budgetBar"></div></div>
-</section>
-
-<section class="panel">
- <h2>🧠 Smart Analysis</h2>
- <div id="analysis">
-  <p>Add transactions to see your financial analysis.</p>
- </div>
-</section>
-
-<section class="panel">
- <h2>📊 Category Breakdown</h2>
- <div id="categories"><p>No expenses yet.</p></div>
-</section>
-
-<section class="panel">
- <h2>📋 Transaction History</h2>
- <div class="row">
-  <button type="button" class="secondary" id="allFilter">All</button>
-  <button type="button" class="secondary" id="incomeFilter">Income</button>
-  <button type="button" class="secondary" id="expenseFilter">Expenses</button>
- </div>
- <input id="searchInput" type="search"
-  placeholder="Search title, place or category">
- <div id="history"><p>No transactions yet.</p></div>
-</section>
-
-<section class="panel">
- <h2>💾 Backup & Data</h2>
- <button type="button" class="secondary" id="exportBtn">
-  Export Backup
- </button>
- <label>Import previous backup</label>
- <input type="file" id="importFile" accept=".json,application/json">
- <button type="button" class="danger" id="clearBtn">
-  Delete All Data
- </button>
- <p>Export backups regularly. Clearing browser data can remove locally stored records.</p>
-</section>
-
-<footer>My Finance Manager · Version 1.1</footer>
+ <h2>Backup & Data</h2>
+ <section class="card">
+  <p class="sub">Download a backup regularly. Importing a backup replaces the app's current transaction, budget and goal data.</p>
+  <div class="row">
+   <button id="export">Download JSON Backup</button>
+   <button class="secondary" id="importButton">Restore Backup</button>
+   <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
+  <button class="danger" id="deleteAll">Delete All App Data</button>
+ </section>
+ <footer>My Finance Manager • Private manual-entry finance tracker</footer>
+</main>
 
 <script>
 "use strict";
-
-(function(){
-
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = "myFinanceTransactionsV2";
-const BUDGET_KEY = "myFinanceBudgetV2";
-
-let transactions = [];
-let budget = 0;
-let filter = "all";
-
-function localDate(){
- const d = new Date();
- const y = d.getFullYear();
- const m = String(d.getMonth()+1).padStart(2,"0");
- const day = String(d.getDate()).padStart(2,"0");
- return y+"-"+m+"-"+day;
+const $=id=>document.getElementById(id);
+const TX="myFinanceTransactionsV2", BU="myFinanceBudgetV2", GO="myFinanceGoalsV2";
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
+let transactions=read(TX,[]);
+let budget=Number(read(BU,0))||0;
+let goals=read(GO,[]);
+if(!Array.isArray(transactions))transactions=[];
+if(!Array.isArray(goals))goals=[];
+const save=()=>{localStorage.setItem(TX,JSON.stringify(transactions));localStorage.setItem(BU,JSON.stringify(budget));localStorage.setItem(GO,JSON.stringify(goals))};
+const today=()=>new Date().toLocaleDateString("en-CA");
+const dateObj=s=>new Date((s||today())+"T12:00:00");
+const validDate=s=>!isNaN(dateObj(s).getTime());
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum=(arr,type)=>arr.filter(t=>t.type===type).reduce((a,t)=>a+Number(t.amount||0),0);
+const expenses=arr=>arr.filter(t=>t.type==="expense");
+function periodItems(p){
+ const now=dateObj(today()), start=new Date(now);
+ if(p==="daily")return transactions.filter(t=>t.date===today());
+ if(p==="weekly"){start.setDate(start.getDate()-6);return transactions.filter(t=>validDate(t.date)&&dateObj(t.date)>=start&&dateObj(t.date)<=now)}
+ if(p==="monthly")return transactions.filter(t=>(t.date||"").slice(0,7)===today().slice(0,7));
+ return transactions;
 }
-
-function currentMonth(){
- return localDate().slice(0,7);
-}
-
-function money(value){
- return "₹"+Number(value || 0).toLocaleString("en-IN",{
- maximumFractionDigits:2
- });
-}
-
-function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,function(c){
- return {
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- }[c];
- });
-}
-
-function showMessage(message){
- $("message").textContent = message;
- $("message").classList.remove("hidden");
-}
-
-function loadData(){
- try{
-  const raw = localStorage.getItem(STORAGE_KEY);
-  const parsed = raw ? JSON.parse(raw) : [];
-  transactions = Array.isArray(parsed) ? parsed : [];
- }catch(error){
-  transactions = [];
- }
-
- try{
-  budget = Number(localStorage.getItem(BUDGET_KEY)) || 0;
- }catch(error){
-  budget = 0;
- }
-}
-
-function saveData(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));
-  localStorage.setItem(BUDGET_KEY,String(budget));
-  return true;
- }catch(error){
-  showMessage("Storage error. Please check available phone storage.");
-  return false;
- }
-}
-
-function sum(list){
- return list.reduce((total,item)=>total+Number(item.amount),0);
-}
-
-function monthly(type){
- return sum(transactions.filter(t =>
-  t.type === type && t.date.slice(0,7) === currentMonth()
- ));
-}
-
-function total(type){
- return sum(transactions.filter(t=>t.type===type));
-}
-
 function render(){
- const mi = monthly("income");
- const me = monthly("expense");
- const allIncome = total("income");
- const allExpense = total("expense");
-
- $("balance").textContent = money(allIncome-allExpense);
- $("income").textContent = money(mi);
- $("expense").textContent = money(me);
- $("saving").textContent = money(mi-me);
- $("extra").textContent = money(Math.max(0,me-budget));
- $("monthLabel").textContent = "Overview: "+currentMonth();
-
- renderBudget(me);
- renderAnalysis(mi,me);
- renderCategories(me);
- renderHistory();
+ const month=periodItems("monthly"), inc=sum(month,"income"), exp=sum(month,"expense");
+ $("today").textContent=new Date().toLocaleDateString("en-IN",{dateStyle:"medium"});
+ $("balance").textContent=money(sum(transactions,"income")-sum(transactions,"expense"));
+ $("income").textContent=money(inc);$("expense").textContent=money(exp);$("savings").textContent=money(inc-exp);
+ $("budgetInput").value=budget||"";
+ const pct=budget>0?Math.min(100,exp/budget*100):0;
+ $("budgetText").textContent=budget>0?`${money(exp)} used of ${money(budget)} • ${exp>budget?money(exp-budget)+" over budget":money(budget-exp)+" remaining"}`:"No monthly budget set";
+ $("budgetBar").style.width=pct+"%";
+ $("budgetBar").style.background=exp>budget&&budget>0?"var(--red)":"var(--green)";
+ renderReport();renderTransactions();renderGoals();
 }
-
-function renderBudget(spent){
- const percent = budget>0 ? spent/budget*100 : 0;
-
- $("budgetInput").value = budget || "";
- $("budgetBar").style.width = Math.min(100,percent)+"%";
-
- if(budget<=0){
-  $("budgetText").textContent = "No budget set yet.";
-  return;
- }
-
- const remaining = budget-spent;
-
- $("budgetText").textContent = remaining>=0
-  ? money(remaining)+" remaining from your budget."
-  : "Budget exceeded by "+money(-remaining)+".";
+function renderReport(){
+ const arr=periodItems($("period").value),inc=sum(arr,"income"),exp=sum(arr,"expense");
+ $("rIncome").textContent=money(inc);$("rExpense").textContent=money(exp);
+ $("rNet").textContent=money(inc-exp);$("rNet").className=inc>=exp?"green":"red";
+ $("rCount").textContent=arr.length;
+ const cats={};expenses(arr).forEach(t=>{const c=t.category||"Other";cats[c]=(cats[c]||0)+Number(t.amount||0)});
+ const sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ $("chart").innerHTML=sorted.length?sorted.map(([name,value])=>`<div><div class="row"><small>${esc(name)}</small><small style="text-align:right">${money(value)}</small></div><div class="barline"><span style="width:${Math.max(2,value/Math.max(...sorted.map(x=>x[1]))*100)}%"></span></div></div>`).join(""):'<div class="empty">No expenses in this period.</div>';
+ const planned=expenses(arr).filter(t=>Number(t.planned)>0);
+ const actual=planned.reduce((a,t)=>a+Number(t.amount),0);
+ const expected=planned.reduce((a,t)=>a+Number(t.planned),0);
+ const diff=actual-expected;
+ $("plannedReport").innerHTML=planned.length?`<p>Planned total: <b>${money(expected)}</b></p><p>Actual total: <b>${money(actual)}</b></p><p class="${diff>0?"red":"green"}">${diff>0?"Extra spending: ":"Below plan by: "}<b>${money(Math.abs(diff))}</b></p>`:"No planned expense amounts recorded for this period.";
+ const allPlanned=expenses(transactions).filter(t=>Number(t.planned)>0);
+ const totalExtra=allPlanned.reduce((a,t)=>a+Math.max(0,Number(t.amount)-Number(t.planned)),0);
+ const top=sorted[0];
+ let messages=[];
+ if(budget>0)messages.push(exp>budget?`Your monthly expenses are ${money(exp-budget)} above your budget.`:`You have ${money(budget-exp)} left in this month's budget.`);
+ if(top)messages.push(`${top[0]} is your highest expense category in this report.`);
+ if(allPlanned.length)messages.push(`Recorded extra spending against planned amounts: ${money(totalExtra)}.`);
+ if(inc>0)messages.push(`This period's income minus expenses is ${money(inc-exp)}. This is a recorded difference, not a guaranteed saving.`);
+ if(!messages.length)messages.push("Add transactions and a budget to unlock spending insights.");
+ $("insights").innerHTML=messages.map(m=>`<p>• ${esc(m)}</p>`).join("");
 }
-
-function renderAnalysis(income,expense){
- const box = $("analysis");
- const messages = [];
-
- if(transactions.length===0){
-  box.innerHTML="<p>Add your first transaction to begin.</p>";
-  return;
- }
-
- messages.push("This month income: "+money(income)+
-  " and expenses: "+money(expense)+".");
-
- if(income-expense>=0){
-  messages.push("Your recorded monthly savings are "+money(income-expense)+".");
- }else{
-  messages.push("Your monthly expenses are higher than your recorded income by "+
-   money(expense-income)+".");
- }
-
- if(budget>0){
-  messages.push(expense>budget
-   ? "You spent "+money(expense-budget)+" above your budget."
-   : "You have "+money(budget-expense)+" budget left.");
- }
-
- const categoryTotals = {};
- transactions.filter(t=>t.type==="expense" &&
-  t.date.slice(0,7)===currentMonth())
-  .forEach(t=>{
-   categoryTotals[t.category]=(categoryTotals[t.category]||0)+Number(t.amount);
-  });
-
- const top = Object.entries(categoryTotals)
-  .sort((a,b)=>b[1]-a[1])[0];
-
- if(top){
-  messages.push("Your highest spending category is "+top[0]+
-   " at "+money(top[1])+".");
- }
-
- box.innerHTML = messages.map(m=>
-  '<div class="notice">'+escapeHTML(m)+'</div>'
- ).join("");
+function renderTransactions(){
+ const f=$("filter").value,q=$("search").value.toLowerCase().trim();
+ const arr=[...transactions].filter(t=>(f==="all"||t.type===f)&&`${t.title} ${t.category} ${t.place||""}`.toLowerCase().includes(q)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ $("transactions").innerHTML=arr.length?arr.map(t=>`<div class="transaction"><div><b>${esc(t.title||"Transaction")}</b><small>${esc(t.category||"Other")} • ${esc(t.date||"")}${t.place?" • "+esc(t.place):""}</small>${t.type==="expense"&&Number(t.planned)>0?`<small>Planned ${money(t.planned)} • Actual ${money(t.amount)}</small>`:""}</div><div style="text-align:right"><div class="amount ${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"−"}${money(t.amount)}</div><button class="danger" data-delete="${esc(t.id)}">Delete</button></div></div>`).join(""):'<div class="empty">No transactions found.</div>';
 }
-
-function renderCategories(totalExpense){
- const box = $("categories");
- const totals = {};
-
- transactions.filter(t=>t.type==="expense" &&
-  t.date.slice(0,7)===currentMonth())
-  .forEach(t=>{
-   totals[t.category]=(totals[t.category]||0)+Number(t.amount);
-  });
-
- const entries = Object.entries(totals).sort((a,b)=>b[1]-a[1]);
-
- if(entries.length===0){
-  box.innerHTML="<p>No expenses this month.</p>";
-  return;
- }
-
- box.innerHTML = entries.map(([name,value])=>{
-  const percent = totalExpense>0 ? value/totalExpense*100 : 0;
-  return '<div class="category-line">'+
-   '<div class="row"><strong>'+escapeHTML(name)+'</strong>'+
-   '<span>'+money(value)+'</span></div>'+
-   '<div class="bar"><div class="fill" style="width:'+
-   Math.min(100,percent)+'%"></div></div>'+
-   '<p>'+percent.toFixed(1)+'% of monthly expenses</p>'+
-   '</div>';
- }).join("");
+function renderGoals(){
+ $("goals").innerHTML=goals.length?goals.map(g=>{const p=Math.min(100,Number(g.saved)/Number(g.target)*100);return `<div class="goal"><div class="row"><b>${esc(g.name)}</b><span style="text-align:right">${money(g.saved)} / ${money(g.target)}</span></div><div class="barline"><span style="width:${p}%"></span></div><div class="row"><small>${p.toFixed(0)}% completed</small><button class="secondary" data-addgoal="${esc(g.id)}">Add savings</button><button class="danger" data-delgoal="${esc(g.id)}">Delete</button></div></div>`}).join(""):'<div class="empty">No savings goals yet.</div>';
 }
-
-function renderHistory(){
- const box = $("history");
- const search = $("searchInput").value.trim().toLowerCase();
-
- const list = transactions.filter(t=>{
-  const matchesType = filter==="all" || t.type===filter;
-  const text = [t.title,t.category,t.place,t.note]
-   .join(" ").toLowerCase();
-  return matchesType && text.includes(search);
- }).slice().sort((a,b)=>b.date.localeCompare(a.date));
-
- if(list.length===0){
-  box.innerHTML="<p>No matching transactions.</p>";
-  return;
- }
-
- box.innerHTML = list.map(t=>{
-  const sign = t.type==="income" ? "+" : "-";
-  const cls = t.type==="income" ? "green" : "red";
-
-  return '<div class="transaction">'+
-   '<div><strong>'+escapeHTML(t.title)+'</strong>'+
-   '<small>'+escapeHTML(t.category)+' · '+
-   escapeHTML(t.date)+(t.place?' · '+escapeHTML(t.place):'')+
-   '</small></div>'+
-   '<div style="text-align:right;flex-shrink:0">'+
-   '<strong class="'+cls+'">'+sign+money(t.amount)+'</strong>'+
-   '<br><button type="button" class="delete" data-delete="'+
-   escapeHTML(t.id)+'">Delete</button></div></div>';
- }).join("");
-}
-
-function addTransaction(event){
- event.preventDefault();
-
- const amount = Number($("amountInput").value);
- const title = $("titleInput").value.trim();
- const date = $("dateInput").value;
-
- if(!Number.isFinite(amount)||amount<=0){
-  showMessage("Please enter an amount greater than zero.");
-  return;
- }
-
- if(!title){
-  showMessage("Please enter a transaction title.");
-  return;
- }
-
- if(!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
-  showMessage("Please select a valid date.");
-  return;
- }
-
- const transaction = {
-  id: Date.now().toString()+"-"+Math.random().toString(36).slice(2),
-  type:$("type").value,
-  amount:amount,
-  title:title,
-  category:$("category").value,
-  date:date,
-  place:$("placeInput").value.trim(),
-  note:$("noteInput").value.trim()
- };
-
- transactions.push(transaction);
-
- if(!saveData()){
-  transactions.pop();
-  return;
- }
-
- $("entryForm").reset();
- $("dateInput").value=localDate();
- showMessage("Transaction saved successfully!");
- render();
-}
-
-function saveBudget(){
- const value = Number($("budgetInput").value);
-
- if(!Number.isFinite(value)||value<0){
-  showMessage("Please enter a valid budget.");
-  return;
- }
-
- budget=value;
-
- if(!saveData()) return;
-
- showMessage("Monthly budget saved successfully!");
- render();
-}
-
-function deleteTransaction(id){
- if(!confirm("Delete this transaction?")) return;
-
- const previous = transactions;
- transactions = transactions.filter(t=>String(t.id)!==String(id));
-
- if(!saveData()){
-  transactions=previous;
-  return;
- }
-
- showMessage("Transaction deleted.");
- render();
-}
-
-function exportBackup(){
- const data = {
-  app:"My Finance Manager",
-  version:1,
-  transactions:transactions,
-  budget:budget
- };
-
- const blob = new Blob([JSON.stringify(data,null,2)],{
-  type:"application/json"
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="my-finance-backup.json";
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- showMessage("Backup export started.");
-}
-
-async function importBackup(event){
- const file=event.target.files[0];
- if(!file)return;
-
- try{
-  const data=JSON.parse(await file.text());
-
-  if(!data || !Array.isArray(data.transactions)){
-   throw new Error("Invalid backup");
-  }
-
-  const valid=data.transactions.every(t=>
-   t && (t.type==="income"||t.type==="expense") &&
-   typeof t.title==="string" &&
-   Number.isFinite(Number(t.amount)) &&
-   Number(t.amount)>0 &&
-   typeof t.date==="string" &&
-   /^\d{4}-\d{2}-\d{2}$/.test(t.date)
-  );
-
-  if(!valid) throw new Error("Invalid transaction data");
-
-  if(!confirm("Import this backup? Current records will be replaced.")){
-   event.target.value="";
-   return;
-  }
-
-  const oldTransactions=transactions;
-  const oldBudget=budget;
-
-  transactions=data.transactions;
-  budget=Math.max(0,Number(data.budget)||0);
-
-  if(!saveData()){
-   transactions=oldTransactions;
-   budget=oldBudget;
-   return;
-  }
-
-  showMessage("Backup imported successfully.");
-  render();
-
- }catch(error){
-  showMessage("Could not import this file. Please select a valid backup.");
- }
-
- event.target.value="";
-}
-
-function clearAll(){
- if(!confirm("Delete ALL transactions and budget? Export a backup first.")){
-  return;
- }
-
- const oldTransactions=transactions;
- const oldBudget=budget;
-
- transactions=[];
- budget=0;
-
- if(!saveData()){
-  transactions=oldTransactions;
-  budget=oldBudget;
-  return;
- }
-
- showMessage("All records deleted.");
- render();
-}
-
-function start(){
- loadData();
-
- $("dateInput").value=localDate();
-
- $("entryForm").addEventListener("submit",addTransaction);
- $("saveBudget").addEventListener("click",saveBudget);
- $("exportBtn").addEventListener("click",exportBackup);
- $("importFile").addEventListener("change",importBackup);
- $("clearBtn").addEventListener("click",clearAll);
-
- $("allFilter").addEventListener("click",()=>{
-  filter="all";renderHistory();
- });
- $("incomeFilter").addEventListener("click",()=>{
-  filter="income";renderHistory();
- });
- $("expenseFilter").addEventListener("click",()=>{
-  filter="expense";renderHistory();
- });
- $("searchInput").addEventListener("input",renderHistory);
-
- $("history").addEventListener("click",event=>{
-  const button=event.target.closest("[data-delete]");
-  if(button) deleteTransaction(button.dataset.delete);
- });
-
- render();
-
- if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js").catch(error=>{
-   console.log("Offline setup unavailable:",error);
-  });
- }
-}
-
-start();
-
-})();
+$("date").value=today();
+$("saveBudget").addEventListener("click",()=>{const v=Number($("budgetInput").value);if(!Number.isFinite(v)||v<0)return alert("Enter a valid budget.");budget=v;save();render();alert("Budget saved.")});
+$("transactionForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const amount=Number($("amount").value),planned=Number($("planned").value||0);
+ if(!Number.isFinite(amount)||amount<=0)return alert("Enter a valid amount.");
+ if(planned<0)return alert("Planned amount cannot be negative.");
+ const t={id:String(Date.now())+Math.random().toString(16).slice(2),type:$("type").value,amount,title:$("title").value.trim(),category:$("category").value,date:$("date").value,planned:$("type").value==="expense"?planned:0,place:$("place").value.trim(),notes:$("notes").value.trim()};
+ if(!t.title||!validDate(t.date))return alert("Please enter a title and valid date.");
+ transactions.push(t);save();e.target.reset();$("date").value=today();render();alert("Transaction saved successfully.");
+});
+$("period").addEventListener("change",renderReport);
+$("filter").addEventListener("change",renderTransactions);
+$("search").addEventListener("input",renderTransactions);
+$("transactions").addEventListener("click",e=>{
+ const b=e.target.closest("[data-delete]");if(!b)return;
+ if(confirm("Delete this transaction?")){transactions=transactions.filter(t=>t.id!==b.dataset.delete);save();render()}
+});
+$("goalForm").addEventListener("submit",e=>{
+ e.preventDefault();const target=Number($("goalTarget").value),saved=Number($("goalSaved").value||0),name=$("goalName").value.trim();
+ if(!name||target<=0||saved<0)return alert("Enter valid goal details.");
+ goals.push({id:String(Date.now()),name,target,saved});save();e.target.reset();$("goalSaved").value=0;renderGoals();
+});
+$("goals").addEventListener("click",e=>{
+ const add=e.target.closest("[data-addgoal]"),del=e.target.closest("[data-delgoal]");
+ if(add){const g=goals.find(x=>x.id===add.dataset.addgoal);if(!g)return;const v=prompt("How much would you like to add?");if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<=0)return alert("Enter a valid amount.");g.saved+=n;save();renderGoals()}
+ if(del&&confirm("Delete this savings goal?")){goals=goals.filter(g=>g.id!==del.dataset.delgoal);save();renderGoals()}
+});
+$("export").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify({app:"My Finance Manager",version:2,transactions,budget,goals,backupDate:new Date().toISOString()},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-finance-backup.json";a.click();URL.revokeObjectURL(url);
+});
+$("importButton").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.transactions)||!Number.isFinite(Number(data.budget)))throw Error("Invalid backup");
+ if(!confirm("Restore this backup? Current app data will be replaced."))return;
+ transactions=data.transactions;budget=Number(data.budget);goals=Array.isArray(data.goals)?data.goals:[];save();render();alert("Backup restored.");
+ }catch(err){alert("This backup file is invalid or unsupported.")}finally{e.target.value=""}
+});
+$("deleteAll").addEventListener("click",()=>{
+ if(!confirm("Delete ALL transactions, budget and goals? Download a backup first. This cannot be undone."))return;
+ if(!confirm("Are you absolutely sure?"))return;
+ transactions=[];budget=0;goals=[];save();render();alert("App data deleted.");
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+render();
 </script>
 </body>
 </html>
 
+
+  
+
+ 
   
